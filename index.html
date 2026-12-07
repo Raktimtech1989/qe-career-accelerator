@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QE Career Accelerator | By Raktim Sarkar</title>
+<meta name="description" content="Experience-driven mentoring for Quality Engineering professionals: SDET interview preparation, QE architecture, AI quality engineering and senior leadership interviews.">
+<meta property="og:title" content="QE Career Accelerator | By Raktim Sarkar">
+<meta property="og:description" content="Experience-driven mentoring to help Quality Engineering professionals prepare for their next career move.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0F1B2D; --navy-2: #182840; --line: #2A3B56;
+    --cream: #F6F4EE; --card: #FDFCF8; --border: #E3DED1;
+    --amber: #F5B544; --amber-dark: #8F5400;
+    --body-dark: #C3CDDB; --body-light: #42506A;
+    --ok: #1E7B4F; --err: #B42318;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: 'Inter', Arial, sans-serif; color: var(--navy); background: var(--cream); line-height: 1.6; font-size: 17px; }
+  h1, h2, h3, .num, .brand { font-family: 'Space Grotesk', Arial, sans-serif; margin: 0; line-height: 1.1; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .eyebrow { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 600; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--amber-dark); margin: 0 0 14px; }
+  .dark { background: var(--navy); color: var(--cream); }
+  .dark .eyebrow { color: var(--amber); }
+  .dark p, .dark li { color: var(--body-dark); }
+  section { padding: 96px 0; }
+  h2 { font-size: clamp(32px, 4.5vw, 48px); letter-spacing: -.01em; }
+  .lead { font-size: 19px; color: var(--body-light); max-width: 720px; margin-top: 18px; }
+  .dark .lead { color: var(--body-dark); }
+  .btn { display: inline-block; background: var(--amber); color: var(--navy); font-weight: 600; text-decoration: none; padding: 16px 30px; border-radius: 6px; border: 0; font-size: 17px; cursor: pointer; font-family: inherit; }
+  .btn:hover { filter: brightness(1.06); }
+  .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(15,27,45,.96); backdrop-filter: blur(6px); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .brand { color: var(--cream); font-weight: 700; font-size: 19px; text-decoration: none; }
+  .brand span { color: var(--amber); }
+  nav .btn { padding: 10px 20px; font-size: 15px; }
+
+  /* hero */
+  .hero { padding: 110px 0 120px; }
+  .hero h1 { font-size: clamp(48px, 8vw, 96px); font-weight: 700; letter-spacing: -.02em; color: var(--cream); }
+  .bar { width: 96px; height: 8px; background: var(--amber); margin: 32px 0; }
+  .hero .lead { font-size: 21px; }
+  .hero-cta { display: flex; gap: 20px; align-items: center; margin-top: 40px; flex-wrap: wrap; }
+  .by { display: flex; align-items: center; gap: 12px; font-weight: 600; color: var(--cream) !important; }
+  .by::before { content: ""; width: 12px; height: 12px; border-radius: 6px; background: var(--amber); }
+
+  /* why */
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 36px; }
+  .tile { background: var(--card); border: 1px solid var(--border); border-left: 5px solid var(--amber); padding: 20px 22px; font-weight: 600; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 19px; }
+
+  /* stat */
+  .stat { background: var(--amber); padding: 80px 0; }
+  .stat .wrap { display: grid; grid-template-columns: auto 1fr; gap: 48px; align-items: center; }
+  .stat .big { font-family: 'Space Grotesk', Arial, sans-serif; font-size: clamp(96px, 14vw, 168px); font-weight: 700; line-height: .9; letter-spacing: -.03em; }
+  .stat h3 { font-size: 30px; margin-bottom: 10px; }
+  .stat p { margin: 0; font-size: 18px; }
+  .stat .eyebrow { color: var(--navy); }
+
+  /* areas */
+  .areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-top: 44px; }
+  .area { background: var(--navy-2); padding: 30px; border-top: 4px solid var(--amber); }
+  .area .num { color: var(--amber); font-size: 40px; font-weight: 700; }
+  .area h3 { font-size: 22px; margin: 12px 0 14px; color: var(--cream); }
+  .area ul { margin: 0; padding-left: 20px; list-style: square; }
+  .area li { margin-bottom: 6px; font-size: 15.5px; }
+  .area li::marker { color: var(--amber); }
+
+  /* audience */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 40px; }
+  .card { background: var(--card); border: 1px solid var(--border); padding: 28px; }
+  .card .num { font-size: 36px; color: var(--amber-dark); font-weight: 700; }
+  .card h3 { font-size: 21px; margin: 10px 0 8px; }
+  .card p { margin: 0; color: var(--body-light); }
+  .quote { font-family: 'Space Grotesk', Arial, sans-serif; font-size: clamp(24px, 3vw, 32px); line-height: 1.3; margin-top: 56px; max-width: 900px; }
+  .quote b { color: var(--amber-dark); }
+
+  /* form */
+  .enrol .wrap { display: grid; grid-template-columns: 1fr 1.3fr; gap: 56px; align-items: start; }
+  form { background: var(--cream); color: var(--navy); padding: 36px; border-radius: 8px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .field { margin-bottom: 18px; }
+  label, legend { display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px; color: var(--navy); }
+  .req { color: var(--err); }
+  input[type=text], input[type=email], input[type=tel], input[type=url], select, textarea {
+    width: 100%; padding: 12px 14px; font: inherit; font-size: 16px; border: 1.5px solid #CFC9BA; border-radius: 6px; background: #fff; color: var(--navy);
+  }
+  textarea { min-height: 100px; resize: vertical; }
+  fieldset { border: 0; padding: 0; margin: 0 0 18px; }
+  .checks label { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; margin-bottom: 8px; }
+  .checks input { margin-top: 5px; width: 17px; height: 17px; accent-color: var(--navy); }
+  .hint { font-size: 13.5px; color: var(--body-light); margin-top: 4px; }
+  .consent { font-size: 14px; color: var(--body-light); margin: 6px 0 20px; }
+  #status { margin-top: 16px; padding: 14px 16px; border-radius: 6px; font-weight: 600; display: none; }
+  #status.ok { display: block; background: #E3F4EA; color: var(--ok); }
+  #status.err { display: block; background: #FDECEA; color: var(--err); }
+  .hp { position: absolute; left: -9999px; }
+  .enrol-side li { margin-bottom: 10px; }
+
+  footer { padding: 36px 0; font-size: 14px; color: #8E9AB0; background: var(--navy); border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 860px) {
+    .enrol .wrap, .stat .wrap { grid-template-columns: 1fr; gap: 28px; }
+    .grid2 { grid-template-columns: 1fr; }
+    section { padding: 72px 0; }
+    form { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">QE Career <span>Accelerator</span></a>
+    <a class="btn" href="#enrol">Enrol now</a>
+  </div>
+</nav>
+
+<header class="dark hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Mentorship initiative for QE professionals</p>
+    <h1>QE Career<br>Accelerator</h1>
+    <div class="bar"></div>
+    <p class="lead">Experience-driven mentoring to help Quality Engineering professionals prepare for technical interviews, career transitions and opportunities at top technology companies.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#enrol">Enrol for mentorship</a>
+      <p class="by">By Raktim Sarkar</p>
+    </div>
+  </div>
+</header>
+
+<section id="why">
+  <div class="wrap">
+    <p class="eyebrow">Why I’m starting this</p>
+    <h2>My inbox kept asking the same questions</h2>
+    <p class="lead">Over the past few months, I have received numerous messages from Quality Engineering professionals seeking guidance. Seeing the recurring questions and the genuine interest from the QE community, I decided to share my industry experience and help fellow QE professionals grow.</p>
+    <div class="tiles">
+      <div class="tile">Technical interviews</div>
+      <div class="tile">Career transitions</div>
+      <div class="tile">Automation architecture</div>
+      <div class="tile">Roles at top tech companies</div>
+    </div>
+  </div>
+</section>
+
+<div class="stat">
+  <div class="wrap">
+    <div class="big">30+</div>
+    <div>
+      <p class="eyebrow">Since 2021</p>
+      <h3>Job offers and opportunities</h3>
+      <p>Across IT services, GCCs, product-based companies and AI startups, giving me first-hand exposure to different hiring processes, technical assessments, architecture discussions and leadership interviews.</p>
+    </div>
+  </div>
+</div>
+
+<section class="dark" id="areas">
+  <div class="wrap">
+    <p class="eyebrow">What I mentor on</p>
+    <h2>Mentoring &amp; technical preparation areas</h2>
+    <div class="areas">
+      <div class="area">
+        <div class="num">01</div>
+        <h3>Advanced QE &amp; SDET Technical Interview Preparation</h3>
+        <ul>
+          <li>Playwright with TypeScript</li>
+          <li>Java, JavaScript and TypeScript fundamentals</li>
+          <li>API automation and REST API testing</li>
+          <li>Automation framework design and development from scratch</li>
+          <li>Advanced Playwright: fixtures, hooks and parallel execution</li>
+          <li>CI/CD integration, Docker and test execution pipelines</li>
+          <li>SQL, database testing and backend validation</li>
+          <li>Coding challenges and problem-solving rounds</li>
+        </ul>
+      </div>
+      <div class="area">
+        <div class="num">02</div>
+        <h3>QE Architecture &amp; System Design</h3>
+        <ul>
+          <li>Enterprise automation architecture</li>
+          <li>Scalable test automation framework design</li>
+          <li>Microservices and distributed system testing</li>
+          <li>Kafka and event-driven architecture testing</li>
+          <li>API, UI and end-to-end testing strategies</li>
+          <li>Test data management and environment strategy</li>
+          <li>Performance, reliability and integration testing</li>
+          <li>Technical architecture and system design interview rounds</li>
+        </ul>
+      </div>
+      <div class="area">
+        <div class="num">03</div>
+        <h3>AI Product Engineering &amp; Quality Engineering</h3>
+        <ul>
+          <li>Building AI-powered products and platforms from scratch</li>
+          <li>Testing AI applications, AI agents and agentic workflows</li>
+          <li>LLM testing and evaluation frameworks</li>
+          <li>RAG architecture, embeddings and vector databases</li>
+          <li>MCP servers, tools and AI agent orchestration</li>
+          <li>Prompt engineering and context engineering</li>
+          <li>DeepEval, GEval and custom evaluation metrics</li>
+          <li>Hallucination, accuracy, relevance and reliability testing</li>
+          <li>Testing multi-agent systems and autonomous workflows</li>
+        </ul>
+      </div>
+      <div class="area">
+        <div class="num">04</div>
+        <h3>Interview Preparation Across Different Organisations</h3>
+        <ul>
+          <li>High-paying technology startups and AI startups</li>
+          <li>Global Capability Centres (GCCs)</li>
+          <li>Product-based technology companies</li>
+          <li>Core IT services and consulting organisations</li>
+          <li>Senior SDET, QE Architect, Engineering Manager and Senior Manager roles</li>
+        </ul>
+      </div>
+      <div class="area">
+        <div class="num">05</div>
+        <h3>Senior-Level Technical &amp; Leadership Interviews</h3>
+        <ul>
+          <li>Technical deep-dives and architecture discussions</li>
+          <li>Coding and problem-solving rounds</li>
+          <li>Framework walkthroughs and hands-on assessments</li>
+          <li>System design and scenario-based interviews</li>
+          <li>Engineering leadership and people management</li>
+          <li>Resume positioning and compensation negotiation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="who">
+  <div class="wrap">
+    <p class="eyebrow">Who it’s for</p>
+    <h2>Designed to help you take the next step</h2>
+    <div class="cards">
+      <div class="card"><div class="num">01</div><h3>Aspiring SDETs</h3><p>Build the technical depth that top interviews expect.</p></div>
+      <div class="card"><div class="num">02</div><h3>Experienced Automation Architects</h3><p>Prepare for architecture, system design and leadership rounds.</p></div>
+      <div class="card"><div class="num">03</div><h3>QE professionals moving into AI</h3><p>Transition into AI-driven quality engineering.</p></div>
+    </div>
+    <p class="quote">My objective is simple: to <b>give back</b> to the Quality Engineering community by sharing practical knowledge, real interview experiences and industry insights.</p>
+  </div>
+</section>
+
+<section class="dark enrol" id="enrol">
+  <div class="wrap">
+    <div class="enrol-side">
+      <p class="eyebrow">Enrol</p>
+      <h2>Let’s learn, prepare and grow together</h2>
+      <p class="lead">Tell me a little about yourself and what you’re preparing for. I’ll review every enrolment and get back to you personally.</p>
+      <ul>
+        <li>Takes about 2 minutes</li>
+        <li>Pick the areas you want help with</li>
+        <li>Your details are used only to contact you about this mentorship</li>
+      </ul>
+    </div>
+
+    <form id="enrolForm" novalidate>
+      <input type="hidden" name="_subject" value="New enrolment: QE Career Accelerator">
+      <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <div class="grid2">
+        <div class="field">
+          <label for="name">Full name <span class="req">*</span></label>
+          <input type="text" id="name" name="name" required autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="email">Email <span class="req">*</span></label>
+          <input type="email" id="email" name="email" required autocomplete="email">
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label for="phone">Phone / WhatsApp</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+91 …">
+        </div>
+        <div class="field">
+          <label for="linkedin">LinkedIn profile URL <span class="req">*</span></label>
+          <input type="url" id="linkedin" name="linkedin" required placeholder="https://www.linkedin.com/in/…">
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label for="role">Current role <span class="req">*</span></label>
+          <input type="text" id="role" name="current_role" required placeholder="e.g. SDET II, QA Lead">
+        </div>
+        <div class="field">
+          <label for="exp">Years of experience <span class="req">*</span></label>
+          <select id="exp" name="experience" required>
+            <option value="">Select…</option>
+            <option>0–2 years</option>
+            <option>3–5 years</option>
+            <option>6–9 years</option>
+            <option>10–14 years</option>
+            <option>15+ years</option>
+          </select>
+        </div>
+      </div>
+
+      <fieldset class="checks">
+        <legend>Which areas do you want help with? <span class="req">*</span></legend>
+        <label><input type="checkbox" name="areas" value="SDET technical interview preparation"> Advanced QE &amp; SDET technical interview preparation</label>
+        <label><input type="checkbox" name="areas" value="QE architecture & system design"> QE architecture &amp; system design</label>
+        <label><input type="checkbox" name="areas" value="AI product engineering & QE"> AI product engineering &amp; quality engineering</label>
+        <label><input type="checkbox" name="areas" value="Interview prep across organisations"> Interview preparation across different organisations</label>
+        <label><input type="checkbox" name="areas" value="Senior technical & leadership interviews"> Senior-level technical &amp; leadership interviews</label>
+      </fieldset>
+
+      <div class="field">
+        <label for="target">Target role or company type</label>
+        <input type="text" id="target" name="target" placeholder="e.g. QE Architect at a GCC, SDET at an AI startup">
+      </div>
+
+      <div class="field">
+        <label for="message">What would you like to achieve?</label>
+        <textarea id="message" name="message" placeholder="Your goals, timelines, upcoming interviews…"></textarea>
+      </div>
+
+      <p class="consent">By submitting, you agree to be contacted about the QE Career Accelerator mentorship.</p>
+      <button type="submit" class="btn" id="submitBtn">Submit enrolment</button>
+      <div id="status" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>QE Career Accelerator | By Raktim Sarkar</span>
+    <span>© <span id="yr"></span> Raktim Sarkar</span>
+  </div>
+</footer>
+
+<script>
+  // Formspree: replace with your own form endpoint from https://formspree.io (looks like https://formspree.io/f/abcdwxyz)
+  const FORM_ENDPOINT = 'https://formspree.io/f/mljneqlq';
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  const form = document.getElementById('enrolForm');
+  const status = document.getElementById('status');
+  const btn = document.getElementById('submitBtn');
+
+  function show(msg, ok) {
+    status.textContent = msg;
+    status.className = ok ? 'ok' : 'err';
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    status.className = '';
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    const areas = [...form.querySelectorAll('input[name="areas"]:checked')].map(c => c.value);
+    if (areas.length === 0) {
+      show('Please choose at least one area you want help with.', false);
+      return;
+    }
+
+    const data = Object.fromEntries(new FormData(form));
+    data.areas = areas.join(', ');
+
+    btn.disabled = true;
+    btn.textContent = 'Submitting…';
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const json = await res.json();
+      if (res.ok && json.ok !== false) {
+        form.reset();
+        show('Thank you! Your enrolment has been received. I’ll get back to you soon.', true);
+      } else {
+        show('Something went wrong: ' + ((json.errors && json.errors.map(e => e.message).join(', ')) || 'please try again.'), false);
+      }
+    } catch (err) {
+      show('Could not submit right now. Please check your connection and try again.', false);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Submit enrolment';
+    }
+  });
+</script>
+</body>
+</html>
